@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Meowlpedia - Meowlista</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background-color: #f6f6f6;
+      color: #202122;
+    }
+
+    header {
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #a2a9b1;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    header .small-links a {
+      margin-left: 12px;
+      font-size: 13px;
+      color: #3366cc;
+      text-decoration: none;
+    }
+
+    header .small-links a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-left: 1px solid #a2a9b1;
+      border-right: 1px solid #a2a9b1;
+      min-height: 100vh;
+    }
+
+    nav {
+      border-right: 1px solid #a2a9b1;
+      padding: 16px;
+      background-color: #f8f9fa;
+      font-size: 14px;
+    }
+
+    nav h3 {
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 16px 0;
+    }
+
+    nav li {
+      margin: 4px 0;
+    }
+
+    nav a {
+      color: #3366cc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 24px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    main h1 {
+      font-size: 28px;
+      margin-top: 0;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+    }
+
+    main h2 {
+      font-size: 20px;
+      border-bottom: 1px solid #c8ccd1;
+      padding-bottom: 2px;
+      margin-top: 24px;
+    }
+
+    main p {
+      margin: 8px 0;
+    }
+
+    .infobox {
+      float: right;
+      width: 260px;
+      border: 1px solid #a2a9b1;
+      background-color: #f8f9fa;
+      padding: 8px;
+      margin: 0 0 16px 16px;
+      font-size: 14px;
+    }
+
+    .infobox img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px auto;
+      border: 1px solid #a2a9b1;
+      background: #fff;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th,
+    .infobox td {
+      padding: 2px 4px;
+      vertical-align: top;
+    }
+
+    .infobox th {
+      text-align: left;
+      font-weight: bold;
+    }
+
+    .content-image {
+      max-width: 100%;
+      height: auto;
+      margin: 8px 0;
+      display: block;
+    }
+
+    .meow-button {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      border: 1px solid #a2a9b1;
+      background-color: #f8f9fa;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .meow-button:hover {
+      background-color: #e2e3e5;
+    }
+
+    .meow-toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #fff;
+      border: 1px solid #a2a9b1;
+      padding: 8px 12px;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .meow-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        border-right: none;
+        border-bottom: 1px solid #a2a9b1;
+      }
+      .infobox {
+        float: none;
+        margin: 0 0 16px 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Meowlpedia</div>
+  
+</header>
+
+<div class="container">
+  <nav>
+    <h3>Meowlpedia</h3>
+    <ul>
+      <li><a data-target="top">Etusivu</a></li>
+      <li><a data-target="meowlista">Meowlista</a></li>
+    </ul>
+
+    <h3>Sisällysluettelo</h3>
+    <ul>
+      <li><a data-target="alkupera">Alkuperä</a></li>
+      <li><a data-target="ominaisuudet">Ominaisuudet</a></li>
+     
+    </ul>
+  </nav>
+
+  <main id="top">
+    <aside class="infobox">
+      <!-- Voit vaihtaa kuvan URL:n omaan kuvaasi -->
+      <img src="lataa.jpg"Meowlista">
+        <tr>
+          <th>Nimi</th>
+          <td>Meowl</td>
+        </tr>
+        <tr>
+          <th>Laji</th>
+          <td>Fiktiivinen kissaolento</td>
+        </tr>
+        <tr>
+          <th>Ensiesiintyminen</th>
+          <td>Meowlpedia-artikkeli</td>
+        </tr>
+        <tr>
+          <th>Erikoisuus</th>
+          <td>Ääretön “meow”-energia</td>
+        </tr>
+      </table>
+      <button class="meow-button" id="meowButton">Paina
+    </aside>
+
+    <h1 id="meowlista">Meowl</h1>
+    <p>
+      <b>Meowl</b> on Meowlpedian mukaan legendaarinen, kissa olento jonka voi löytää vain tietyissä olosuhteissa
+    </p>
+
+    <h2 id="alkupera">Alkuperä</h2>
+    <p>
+      Meowlin arkkaa alkuperää ei tunneta, mutta sen uskotaan syntyneen
+      internetin varhaisina aikoina, kun ensimmäiset kissavideot alkoivat levitä
+      ja ihmiset tajusivat, että mikään ei ole niin voimakasta kuin yhdistelmä
+      koodia ja kissoja.
+    </p>
+    <p>
+    
+        
+    </p>
+
+    <h2 id="ominaisuudet">Ravinto</h2>
+    <p>
+      Meowlin ravinto on todella yksitoikkoinen
+    </p>
+    <ul>
+     
+      <li><b>pepperoni pizza:</b> syö yksinomaan pepperoni pizzaa, erityisesti juuri silloin, kun kirjoitat jotain tärkeää.</li>
+     
+    </ul>
+    <img src="IMG_1517.webp"Meowl syömässä pepperoni pizzaa" class="content-image">
+
+    <
+   .
+    </p>
+
+    <h2>Lähteet</h2>
+    <p>
+     Tiktok, Google
+    </p>
+  </main>
+</div>
+
+<div class="meow-toast" id="meowToast">Meow! 🐾</div>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a[data-target]').forEach(link => {
+    link.addEventListener('click', () => {
+      const id = link.getAttribute('data-target');
+      const target = document.getElementById(id);
+      if (target) {
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - 60,
+          behavior: 'smooth'
+        });
+      } else if (id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Simple "meow" effect
+  const meowButton = document.getElementById('meowButton');
+  const meowToast = document.getElementById('meowToast');
+
+  meowButton.addEventListener('click', () => {
+    meowToast.classList.add('show');
+    setTimeout(() => {
+      meowToast.classList.remove('show');
+    }, 1500);
+
+    // Optional: simple audio using Web Audio API (no external file)
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    } catch (e) {
+      // If audio context fails, just ignore
+    }
+  });
+</script>
+
+</body>
+</html>
